@@ -147,10 +147,17 @@ body {
   color: #00ff00;
   font-family: 'Courier New', monospace;
   text-transform: uppercase;
-  letter-spacing: 2px;
+  letter-spacing: 1px;
   font-weight: bold;
   transition: all 0.3s ease;
   text-shadow: 0 0 5px rgba(0, 255, 0, 0.8);
+  touch-action: manipulation;
+}
+
+@media (min-width: 640px) {
+  .hacker-btn {
+    letter-spacing: 2px;
+  }
 }
 
 .hacker-btn::before {
@@ -184,25 +191,42 @@ body {
 }
 
 .time-ring-1 {
-  width: 300px;
-  height: 300px;
+  width: 200px;
+  height: 200px;
   animation-duration: 20s;
   border-style: dashed;
 }
 
 .time-ring-2 {
-  width: 400px;
-  height: 400px;
+  width: 280px;
+  height: 280px;
   animation-duration: 30s;
   animation-direction: reverse;
   border-style: dotted;
 }
 
 .time-ring-3 {
-  width: 500px;
-  height: 500px;
+  width: 360px;
+  height: 360px;
   animation-duration: 40s;
   opacity: 0.5;
+}
+
+@media (min-width: 640px) {
+  .time-ring-1 {
+    width: 300px;
+    height: 300px;
+  }
+
+  .time-ring-2 {
+    width: 400px;
+    height: 400px;
+  }
+
+  .time-ring-3 {
+    width: 500px;
+    height: 500px;
+  }
 }
 
 /* Hacker terminal input */
@@ -285,5 +309,31 @@ body {
   height: 100%;
   overflow: hidden;
   z-index: 0;
+}
+
+/* Mobile-specific adjustments */
+@media (max-width: 640px) {
+  .loading-box {
+    padding: 1rem !important;
+    margin: 0.5rem;
+  }
+  
+  .hacker-input-box {
+    padding: 1rem !important;
+  }
+  
+  .hacker-btn {
+    padding: 0.75rem 1.5rem !important;
+    font-size: 0.875rem !important;
+  }
+  
+  .hacker-travel-btn {
+    padding: 0.75rem 1.5rem !important;
+    font-size: 1rem !important;
+  }
+  
+  body {
+    font-size: 14px;
+  }
 }
 

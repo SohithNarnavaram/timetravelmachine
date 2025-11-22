@@ -205,19 +205,22 @@ const TimeTraveler = () => {
 
       {/* Future Message Overlay */}
       {showFutureMessage && (
-        <div className="loading-overlay fixed inset-0 flex items-center justify-center z-50">
-          <div className="loading-box hacker-terminal rounded-lg p-8 min-w-[450px] relative">
-            <div className="absolute top-2 left-2 text-xs text-green-400/50 font-mono">
+        <div className="loading-overlay fixed inset-0 flex items-center justify-center z-50 p-4">
+          <div className="loading-box hacker-terminal rounded-lg p-4 md:p-8 w-full max-w-[450px] relative mx-4">
+            <div className="absolute top-2 left-2 text-[10px] md:text-xs text-green-400/50 font-mono">
               [SYSTEM] {new Date().toLocaleTimeString()}
             </div>
-            <div className="absolute top-2 right-2 text-xs text-green-400/50 font-mono">
+            <div className="absolute top-2 right-2 text-[10px] md:text-xs text-green-400/50 font-mono">
               REDIRECTING...
             </div>
-            <p className="text-xl md:text-2xl font-mono text-center mt-8 text-green-400" style={{ textShadow: '0 0 5px rgba(0, 255, 0, 0.8)' }}>
+            <p className="text-base md:text-xl lg:text-2xl font-mono text-center mt-6 md:mt-8 text-green-400 px-2 break-words" style={{ textShadow: '0 0 5px rgba(0, 255, 0, 0.8)' }}>
               {'> naa let\'s go future come on'}
             </p>
-            <div className="absolute bottom-2 left-2 text-xs text-green-400/30 font-mono">
+            <div className="absolute bottom-2 left-2 text-[10px] md:text-xs text-green-400/30 font-mono hidden md:block">
               {'_'.repeat(50)}
+            </div>
+            <div className="absolute bottom-2 left-2 text-[10px] text-green-400/30 font-mono md:hidden">
+              {'_'.repeat(30)}
             </div>
           </div>
         </div>
@@ -225,67 +228,74 @@ const TimeTraveler = () => {
 
       {/* Loading Overlay - Hacker Style */}
       {isTraveling && (
-        <div className="loading-overlay fixed inset-0 flex items-center justify-center z-50">
-          <div className={`loading-box hacker-terminal rounded-lg p-8 min-w-[400px] relative ${
+        <div className="loading-overlay fixed inset-0 flex items-center justify-center z-50 p-4">
+          <div className={`loading-box hacker-terminal rounded-lg p-4 md:p-8 w-full max-w-[400px] relative mx-4 ${
             loadingMessages[loadingMessageIndex] === 'Call rejected' ? 'alert-box' : ''
           }`}>
-            <div className="absolute top-2 left-2 text-xs text-green-400/50 font-mono">
+            <div className="absolute top-2 left-2 text-[10px] md:text-xs text-green-400/50 font-mono">
               [SYSTEM] {new Date().toLocaleTimeString()}
             </div>
-            <div className="absolute top-2 right-2 text-xs text-green-400/50 font-mono">
+            <div className="absolute top-2 right-2 text-[10px] md:text-xs text-green-400/50 font-mono">
               PROCESSING...
             </div>
-            <p className={`text-xl md:text-2xl font-mono text-center mt-8 ${
+            <p className={`text-base md:text-xl lg:text-2xl font-mono text-center mt-6 md:mt-8 px-2 break-words ${
               loadingMessages[loadingMessageIndex] === 'Call rejected' 
                 ? 'alert-message' 
                 : 'text-green-400'
             }`} style={{ textShadow: loadingMessages[loadingMessageIndex] === 'Call rejected' ? '0 0 10px rgba(239, 68, 68, 0.8)' : '0 0 5px rgba(0, 255, 0, 0.8)' }}>
               {'> ' + loadingMessages[loadingMessageIndex]}
             </p>
-            <div className="absolute bottom-2 left-2 text-xs text-green-400/30 font-mono">
+            <div className="absolute bottom-2 left-2 text-[10px] md:text-xs text-green-400/30 font-mono hidden md:block">
               {'_'.repeat(50)}
+            </div>
+            <div className="absolute bottom-2 left-2 text-[10px] text-green-400/30 font-mono md:hidden">
+              {'_'.repeat(30)}
             </div>
           </div>
         </div>
       )}
 
       {/* Main Content */}
-      <div className="flex flex-col items-center relative z-10 px-4">
-        {/* Terminal Header */}
-        <div className="absolute top-4 left-4 text-xs text-green-400/50 font-mono">
+      <div className="flex flex-col items-center relative z-10 px-4 w-full">
+        {/* Terminal Header - Hidden on mobile */}
+        <div className="hidden md:block absolute top-4 left-4 text-xs text-green-400/50 font-mono">
           [SYSTEM] v2.0.26 | STATUS: ONLINE
         </div>
-        <div className="absolute top-4 right-4 text-xs text-green-400/50 font-mono">
+        <div className="hidden md:block absolute top-4 right-4 text-xs text-green-400/50 font-mono">
           USER: admin@timetravel.local
+        </div>
+        {/* Mobile Header */}
+        <div className="md:hidden absolute top-2 left-2 text-[10px] text-green-400/50 font-mono">
+          [SYSTEM] ONLINE
         </div>
 
         {/* Main Title - Hacker Style */}
-        <div className="text-center mb-12 animate-float mt-16">
-          <div className="mb-2 text-green-400/50 text-sm font-mono">
+        <div className="text-center mb-8 md:mb-12 animate-float mt-12 md:mt-16 w-full max-w-full">
+          <div className="mb-2 text-green-400/50 text-xs md:text-sm font-mono">
             {'$ ./init_timetravel.sh'}
           </div>
-          <h1 className="text-5xl md:text-7xl font-bold mb-4 tracking-wider text-green-400 font-mono" style={{ textShadow: '0 0 10px rgba(0, 255, 0, 0.8)' }}>
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold mb-2 md:mb-4 tracking-wider text-green-400 font-mono px-2 break-words" style={{ textShadow: '0 0 10px rgba(0, 255, 0, 0.8)' }}>
             TIME_TRAVELER
           </h1>
-          <div className="h-px w-64 bg-green-400/30 mx-auto mb-4"></div>
-          <h2 className="text-3xl md:text-5xl font-bold text-green-400 font-mono tracking-widest" style={{ textShadow: '0 0 10px rgba(0, 255, 0, 0.8)' }}>
+          <div className="h-px w-48 md:w-64 bg-green-400/30 mx-auto mb-2 md:mb-4"></div>
+          <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-5xl font-bold text-green-400 font-mono tracking-widest px-2 break-words" style={{ textShadow: '0 0 10px rgba(0, 255, 0, 0.8)' }}>
             [MACHINE]
           </h2>
-          <div className="mt-2 text-green-400/50 text-xs font-mono">
+          <div className="mt-2 text-green-400/50 text-[10px] md:text-xs font-mono px-4">
             {'> Initializing quantum field generators...'}
           </div>
         </div>
 
         {/* Subtitle - Hacker Style */}
-        <h4 className="text-xl md:text-3xl mb-12 text-green-400 font-mono tracking-wide" style={{ textShadow: '0 0 5px rgba(0, 255, 0, 0.8)' }}>
+        <h4 className="text-base sm:text-lg md:text-xl lg:text-3xl mb-8 md:mb-12 text-green-400 font-mono tracking-wide px-4 text-center" style={{ textShadow: '0 0 5px rgba(0, 255, 0, 0.8)' }}>
           {'> Kaha Jana hai ?'}
         </h4>
 
         {/* Travel Option Buttons - Hacker Style */}
-        <div className="flex flex-wrap gap-6 items-center justify-center mb-12">
+        <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 md:gap-6 items-center justify-center mb-8 md:mb-12 w-full px-4">
           <button
             onClick={() => handleButtonClick('future')}
-            className={`hacker-btn px-8 py-4 rounded-lg text-lg md:text-xl font-bold ${
+            className={`hacker-btn px-6 py-3 md:px-8 md:py-4 rounded-lg text-sm sm:text-base md:text-lg lg:text-xl font-bold w-full sm:w-auto min-w-[140px] ${
               selectedOption === 'future' ? 'selected' : ''
             }`}
           >
@@ -293,7 +303,7 @@ const TimeTraveler = () => {
           </button>
           <button
             onClick={() => handleButtonClick('past')}
-            className={`hacker-btn px-8 py-4 rounded-lg text-lg md:text-xl font-bold ${
+            className={`hacker-btn px-6 py-3 md:px-8 md:py-4 rounded-lg text-sm sm:text-base md:text-lg lg:text-xl font-bold w-full sm:w-auto min-w-[140px] ${
               selectedOption === 'past' ? 'selected' : ''
             }`}
           >
@@ -301,7 +311,7 @@ const TimeTraveler = () => {
           </button>
           <button
             onClick={() => handleButtonClick('another')}
-            className={`hacker-btn px-8 py-4 rounded-lg text-lg md:text-xl font-bold ${
+            className={`hacker-btn px-6 py-3 md:px-8 md:py-4 rounded-lg text-sm sm:text-base md:text-lg lg:text-xl font-bold w-full sm:w-auto min-w-[140px] ${
               selectedOption === 'another' ? 'selected' : ''
             }`}
           >
@@ -311,13 +321,13 @@ const TimeTraveler = () => {
 
         {/* Year Input Section - Hacker Style */}
         {selectedOption && (
-          <div className="flex flex-col items-center relative mt-8 animate-float">
-            <div className="relative mb-8">
-              <div className="hacker-input-box rounded-lg p-6 border-2">
-                <div className="mb-3 text-green-400/70 text-xs font-mono">
+          <div className="flex flex-col items-center relative mt-4 md:mt-8 animate-float w-full max-w-md px-4">
+            <div className="relative mb-6 md:mb-8 w-full">
+              <div className="hacker-input-box rounded-lg p-4 md:p-6 border-2 w-full">
+                <div className="mb-2 md:mb-3 text-green-400/70 text-[10px] md:text-xs font-mono">
                   {'[INPUT] Year selection required'}
                 </div>
-                <label className="block text-green-400 text-sm font-bold mb-2 tracking-wider uppercase font-mono">
+                <label className="block text-green-400 text-xs md:text-sm font-bold mb-2 tracking-wider uppercase font-mono">
                   {'> Enter Year:'}
                 </label>
                 <input
@@ -331,10 +341,10 @@ const TimeTraveler = () => {
                       handleTravel()
                     }
                   }}
-                  className="hacker-input w-48 md:w-64 px-4 py-3 rounded-lg text-2xl font-bold text-center font-mono"
+                  className="hacker-input w-full px-3 md:px-4 py-2 md:py-3 rounded-lg text-lg md:text-2xl font-bold text-center font-mono"
                   autoFocus
                 />
-                <div className="mt-2 text-xs text-green-400/50 text-center font-mono">
+                <div className="mt-2 text-[10px] md:text-xs text-green-400/50 text-center font-mono">
                   {'[Press Enter to execute]'}
                 </div>
               </div>
@@ -344,7 +354,7 @@ const TimeTraveler = () => {
               id="newbtn"
               onClick={handleTravel}
               disabled={isTraveling || !year.trim()}
-              className="hacker-travel-btn px-12 py-4 rounded-lg text-xl font-bold uppercase tracking-wider disabled:opacity-50 disabled:cursor-not-allowed relative z-10"
+              className="hacker-travel-btn px-8 py-3 md:px-12 md:py-4 rounded-lg text-base md:text-xl font-bold uppercase tracking-wider disabled:opacity-50 disabled:cursor-not-allowed relative z-10 w-full sm:w-auto"
             >
               {isTraveling ? 'TRAVELING...' : 'EXECUTE_TRAVEL'}
             </button>
@@ -353,11 +363,11 @@ const TimeTraveler = () => {
 
         {/* Decorative Elements - Hacker Style */}
         {!selectedOption && (
-          <div className="mt-16 text-center">
-            <div className="text-green-400/30 text-sm tracking-widest font-mono">
+          <div className="mt-8 md:mt-16 text-center px-4">
+            <div className="text-green-400/30 text-xs md:text-sm tracking-widest font-mono">
               {'[> SELECT YOUR DESTINATION <]'}
             </div>
-            <div className="mt-4 text-green-400/20 text-xs font-mono">
+            <div className="mt-2 md:mt-4 text-green-400/20 text-[10px] md:text-xs font-mono">
               {'[Status: Awaiting user input]'}
             </div>
           </div>
